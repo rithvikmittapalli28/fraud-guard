@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraud Shield – Scam Check</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Permanent emergency helpline banner -->
+  <div class="emergency-banner" role="region" aria-label="Emergency scam helpline">
+    <div class="container">
+      <p class="emergency-text">
+        On a call asking for money or telling you to stay on video? Hang up. Report fraud: call <a href="tel:1930" class="emergency-link">1930</a>
+      </p>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <header class="page-header">
+      <div class="header-top-row">
+        <p class="brand-tag">Fraud Shield – Scam Check</p>
+        <button type="button" id="large-text-btn" class="btn btn-secondary text-size-btn" aria-pressed="false">
+          Larger text (A+)
+        </button>
+      </div>
+      <h1>Got a strange call or message? Check it here.</h1>
+      <p class="privacy-note">
+        Private by default: nothing leaves your device unless you turn on the optional AI check below.
+      </p>
+    </header>
+
+    <!-- Input & Elderly-Friendly Controls Section -->
+    <section class="card checker-card" aria-labelledby="input-label">
+      <form id="scam-form" novalidate>
+        <label id="input-label" for="scam-input" class="input-label">
+          What did they say or send?
+        </label>
+
+        <div class="helper-toolbar" role="group" aria-label="Easy input helpers">
+          <button type="button" id="paste-btn" class="btn btn-secondary helper-btn">
+            Paste copied message
+          </button>
+          <button type="button" id="mic-btn" class="btn btn-secondary helper-btn" aria-pressed="false">
+            Speak what they said
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-secondary helper-btn">
+            Clear
+          </button>
+        </div>
+        <p id="helper-note" class="helper-note" role="status" hidden></p>
+
+        <textarea
+          id="scam-input"
+          name="scam-input"
+          rows="6"
+          placeholder="Paste the SMS, WhatsApp message, or write down what the caller told you (for example: they said I am under digital arrest or asked for an OTP)..."
+        ></textarea>
+
+        <div class="audio-upload-box">
+          <label for="audio-input" class="audio-upload-label">
+            Or upload a call recording (optional, uses Gemini AI below)
+          </label>
+          <p class="audio-upload-hint">
+            Supports MP3, WAV, M4A, OGG, or WebM up to 15 MB. Requires your Gemini API key below.
+          </p>
+          <div class="audio-controls">
+            <input
+              type="file"
+              id="audio-input"
+              class="audio-file-input"
+              accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm,.aac,.flac"
+            >
+            <button type="button" id="audio-clear-btn" class="btn btn-secondary audio-clear-btn" hidden>
+              Remove recording
+            </button>
+          </div>
+          <p id="audio-status" class="audio-status" hidden></p>
+          <audio id="audio-preview" class="audio-preview" controls hidden></audio>
+        </div>
+
+        <p id="input-error" class="input-error" role="alert" hidden></p>
+
+        <button type="submit" id="check-btn" class="btn btn-primary btn-full">
+          Check for scam
+        </button>
+      </form>
+
+      <!-- Step-by-step Adaptive Guided Check for Elderly Users -->
+      <div class="quick-check-section" id="wizard-section" aria-labelledby="wizard-heading">
+        <div class="wizard-top-row">
+          <p id="wizard-heading" class="samples-heading">
+            Hard to type? Answer one question at a time:
+          </p>
+          <span id="wizard-progress" class="wizard-progress">Question 1 of 4</span>
+        </div>
+
+        <p id="wizard-question" class="wizard-question"></p>
+        <div id="wizard-options" class="wizard-options" role="group" aria-labelledby="wizard-question"></div>
+
+        <div class="wizard-nav">
+          <button type="button" id="wizard-back-btn" class="btn btn-secondary wizard-nav-btn" hidden>
+            Back
+          </button>
+          <button type="button" id="wizard-skip-btn" class="btn btn-secondary wizard-nav-btn" hidden>
+            Check with what I answered so far
+          </button>
+          <button type="button" id="wizard-restart-btn" class="btn btn-secondary wizard-nav-btn" hidden>
+            Start questions over
+          </button>
+        </div>
+      </div>
+
+      <div class="samples-section" aria-labelledby="samples-heading">
+        <p id="samples-heading" class="samples-heading">Or try a real-world example:</p>
+        <div class="samples-list" id="samples-list">
+          <button type="button" class="chip-btn" data-sample-index="0">Police / CBI call</button>
+          <button type="button" class="chip-btn" data-sample-index="1">Bank KYC SMS</button>
+          <button type="button" class="chip-btn" data-sample-index="2">Courier parcel</button>
+          <button type="button" class="chip-btn" data-sample-index="3">Job or investment</button>
+          <button type="button" class="chip-btn" data-sample-index="4">Relative in trouble</button>
+        </div>
+      </div>
+
+      <!-- Optional Gemini + Grok Backup AI Second Opinion -->
+      <details class="ai-details" id="ai-details">
+        <summary class="ai-summary">Optional: AI second opinion (Gemini or Grok backup)</summary>
+        <div class="ai-details-body">
+          <p class="ai-help">
+            Enter your own Gemini API key (or a Grok API key as backup if Gemini quota runs out). Keys stay in memory only, are never saved, and are forgotten when you close this page.
+          </p>
+          <label for="gemini-key" class="ai-key-label">Gemini API key (optional, kept in memory only)</label>
+          <div class="ai-key-row">
+            <input
+              type="password"
+              id="gemini-key"
+              class="ai-key-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste your Gemini API key (AIza...)"
+            >
+          </div>
+
+          <label for="grok-key" class="ai-key-label ai-key-label-spaced">Grok (xAI) API key (optional backup for text checks)</label>
+          <div class="ai-key-row">
+            <input
+              type="password"
+              id="grok-key"
+              class="ai-key-input"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste your Grok API key (xai-...)"
+            >
+            <button type="button" id="ask-ai-btn" class="btn btn-secondary">
+              Ask AI now
+            </button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Live Results Region -->
+    <section id="results" class="results-section" aria-live="polite" hidden>
+      <!-- Verdict Card -->
+      <article id="verdict-card" class="card verdict-card">
+        <div class="verdict-header">
+          <span id="verdict-badge" class="verdict-badge"></span>
+          <h2 id="verdict-title" class="verdict-title"></h2>
+        </div>
+        <p id="verdict-message" class="verdict-message"></p>
+
+        <div class="meter-block">
+          <div class="meter-label-row">
+            <span>Warning level</span>
+            <span id="score-text" class="score-text"></span>
+          </div>
+          <div
+            id="risk-meter"
+            class="risk-meter"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            aria-label="Risk score"
+          >
+            <div id="risk-meter-fill" class="risk-meter-fill"></div>
+          </div>
+        </div>
+
+        <div class="read-aloud-row">
+          <button type="button" id="read-aloud-btn" class="btn btn-secondary">
+            Read result aloud
+          </button>
+        </div>
+      </article>
+
+      <!-- Optional AI Second Opinion Card -->
+      <article id="ai-card" class="card ai-card" hidden>
+        <h2 id="ai-card-title">AI second opinion</h2>
+        <p id="ai-output" class="ai-output"></p>
+      </article>
+
+      <!-- Why We Think So -->
+      <article class="card">
+        <h2>Why we think so</h2>
+        <ul id="reasons-list" class="reasons-list"></ul>
+        <p id="no-reasons-msg" class="no-reasons-msg" hidden>
+          We did not find common scam tricks in this text.
+        </p>
+      </article>
+
+      <!-- Highlighted Text -->
+      <article class="card">
+        <h2 id="highlighted-heading">What they wrote, with warning signs marked</h2>
+        <p id="highlighted-text" class="highlighted-text"></p>
+      </article>
+
+      <!-- Actionable Steps -->
+      <article class="card">
+        <h2>What to do right now</h2>
+        <ol id="steps-list" class="steps-list"></ol>
+
+        <div class="action-buttons">
+          <a href="tel:1930" class="btn btn-danger">
+            Call 1930 (cyber fraud helpline)
+          </a>
+          <a href="https://cybercrime.gov.in" target="_blank" rel="noopener" class="btn btn-secondary">
+            Report at cybercrime.gov.in
+          </a>
+          <a id="whatsapp-share" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-primary">
+            Warn my family on WhatsApp
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p>
+        <strong>Important:</strong> Fraud Shield gives quick guidance based on common scam patterns, not a guarantee. Even if no warning signs appear, never share an OTP, PIN, or money under pressure — always confirm by calling the official number printed on your bank card or official website.
+      </p>
+    </footer>
+  </main>
+
+  <script src="js/rules.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

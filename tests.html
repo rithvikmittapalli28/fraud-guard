@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraud Shield – Analyser Tests</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container main-content">
+    <header class="page-header">
+      <p class="brand-tag">Fraud Shield – Test Suite</p>
+      <h1>Analyser self-tests</h1>
+      <p class="privacy-note">
+        Runs in-browser checks against <code>FS_RULES</code>, <code>FS_SAMPLES</code>, and <code>FS_analyze</code>.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2 id="test-summary">Running tests...</h2>
+      <div class="test-table-wrap">
+        <table class="test-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Test case</th>
+              <th>Expected</th>
+              <th>Actual</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="test-results"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p><a href="index.html" class="btn btn-secondary">Back to Fraud Shield</a></p>
+  </main>
+
+  <script src="js/rules.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/tests.js"></script>
+</body>
+</html>
